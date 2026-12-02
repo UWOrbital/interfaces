@@ -93,6 +93,21 @@ class CmdMsg(Structure):
         else:
             super().__init__(_U(), c_uint32(unixtime_of_execution), c_bool(True), c_uint())
 
+class AlertID(IntEnum):
+    UnderVoltageAlert = 0
+    LoadSwitchActivatedAlert = 1
+
+
+class AlertStatus(IntEnum):
+    CLEARED = 0
+    SET = 1
+
+
+class TelemetryAlert(Structure):
+    _fields_ = [("alert_id", c_uint), ("status", c_uint),
+                ("data_len", c_uint8), ("data", c_uint8 * 16)]
+
+
 class _TelemU(Union):
     """
     Union class needed to create the TelemetryData Class
@@ -129,6 +144,7 @@ class _TelemU(Union):
         ("epsState", c_uint8),
 
         ("numCspPacketsRcvd", c_uint32),
+        ("alert", TelemetryAlert),
     ]
 
 class TelemetryData(Structure):
@@ -269,6 +285,7 @@ class TelemId(IntEnum):
 
     TELEM_NUM_CSP_PACKETS_RCVD = 25
     TELEM_PONG = 26
+    TELEM_ALERT = 27
 
 
 # ######################################################################

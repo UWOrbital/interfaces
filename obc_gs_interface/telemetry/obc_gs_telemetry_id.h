@@ -38,4 +38,6 @@ typedef enum {
 
   TELEM_NUM_CSP_PACKETS_RCVD,
   TELEM_PONG,
+
+  TELEM_ALERT,
 } telemetry_data_id_t;
