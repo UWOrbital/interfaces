@@ -1,9 +1,10 @@
 #pragma once
 
-#include "obc_gs_telemetry_id.h"
-
-#include <stdint.h>
 #include <stddef.h>
+#include <stdint.h>
+
+#include "obc_gs_alerts.h"
+#include "obc_gs_telemetry_id.h"
 
 typedef struct {
   union {
@@ -39,6 +40,8 @@ typedef struct {
     uint8_t epsState;
 
     uint32_t numCspPacketsRcvd;
+
+    telemetry_alert_message_t alert;
   };
 
   telemetry_data_id_t id;
